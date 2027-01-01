@@ -385,6 +385,9 @@ public class FormUtama extends javax.swing.JFrame {
 
     private void mnuKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuKategoriActionPerformed
         // TODO add your handling code here:
+        DialogKategori dialog = new DialogKategori(this, true);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }//GEN-LAST:event_mnuKategoriActionPerformed
 
     private void mnuBukuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuBukuActionPerformed
