@@ -124,6 +124,7 @@ public class FormLogin extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
@@ -150,7 +151,7 @@ public class FormLogin extends javax.swing.JFrame {
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         int konfirmasi = JOptionPane.showConfirmDialog(this,
-            "Keluar dari aplikasi Portal Akademik?",
+            "Keluar dari aplikasi Perpustakaan?",
             "Konfirmasi Keluar", JOptionPane.YES_NO_OPTION);
         if (konfirmasi == JOptionPane.YES_OPTION) {
             System.exit(0);
