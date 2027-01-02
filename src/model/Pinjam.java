@@ -1,24 +1,16 @@
 /**
  * Proyek   : Praktikum PBO Kelompok 1 - Sistem Perpustakaan Fakultas
  * Prodi    : Sistem Informasi UNIGAL 2026
- * @author  : Ahmad Nurrohman (7020250017) 
+ * @author  : Ahmad Nurrohman (7020250017)
  * Peran    : Transaksi & JOIN
  */
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author ACER
- */
 public class Pinjam {
 
     private int idPinjam;
-    private String username;
+    private String nim;
     private String namaPeminjam;
     private int idBuku;
     private String judulBuku;
@@ -30,14 +22,17 @@ public class Pinjam {
     public Pinjam() {
     }
 
-    public Pinjam(int idPinjam, String username, int idBuku,
+    // Constructor untuk data peminjaman
+    public Pinjam(int idPinjam, String nim, String namaPeminjam,
+            int idBuku,
             java.sql.Date tanggalPinjam,
             java.sql.Date tanggalKembali,
             java.sql.Date tanggalDikembalikan,
             String status) {
 
         this.idPinjam = idPinjam;
-        this.username = username;
+        this.nim = nim;
+        this.namaPeminjam = namaPeminjam;
         this.idBuku = idBuku;
         this.tanggalPinjam = tanggalPinjam;
         this.tanggalKembali = tanggalKembali;
@@ -53,12 +48,12 @@ public class Pinjam {
         this.idPinjam = idPinjam;
     }
 
-    public String getUsername() {
-        return username;
+    public String getNim() {
+        return nim;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setNim(String nim) {
+        this.nim = nim;
     }
 
     public String getNamaPeminjam() {
@@ -116,5 +111,4 @@ public class Pinjam {
     public void setStatus(String status) {
         this.status = status;
     }
-
 }

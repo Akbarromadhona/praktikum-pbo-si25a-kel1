@@ -1,15 +1,11 @@
+
 /**
  * Proyek   : Praktikum PBO Kelompok 1 - Sistem Perpustakaan Fakultas
  * Prodi    : Sistem Informasi UNIGAL 2026
- * @author  : Ahmad Nurrohman (7020250017) 
+ * @author  : Ahmad Nurrohman (7020250017)
  * Peran    : Transaksi & JOIN
  */
 
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package dao;
 
 import config.KoneksiDB;
@@ -21,29 +17,28 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author ACER
- */
 public class PinjamDao {
 
+    // Menampilkan data peminjaman menggunakan INNER JOIN
     public List<Pinjam> findAll() throws SQLException {
 
         List<Pinjam> daftarPinjam = new ArrayList<>();
 
-        String sql = "SELECT p.*, u.nama_lengkap, b.judul "
+        String sql = "SELECT p.*, b.judul "
                 + "FROM tb_pinjam p "
-                + "INNER JOIN tb_users u ON p.username = u.username "
                 + "INNER JOIN tb_buku b ON p.id_buku = b.id_buku "
                 + "ORDER BY p.id_pinjam DESC";
 
-        try (Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = KoneksiDB.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
 
                 Pinjam pinjam = new Pinjam(
                         rs.getInt("id_pinjam"),
-                        rs.getString("username"),
+                        rs.getString("nim"),
+                        rs.getString("nama_peminjam"),
                         rs.getInt("id_buku"),
                         rs.getDate("tanggal_pinjam"),
                         rs.getDate("tanggal_kembali"),
@@ -51,7 +46,6 @@ public class PinjamDao {
                         rs.getString("status")
                 );
 
-                pinjam.setNamaPeminjam(rs.getString("nama_lengkap"));
                 pinjam.setJudulBuku(rs.getString("judul"));
 
                 daftarPinjam.add(pinjam);
@@ -69,9 +63,9 @@ public class PinjamDao {
                 + "WHERE id_buku = ? AND stok > 0";
 
         String sqlPinjam = "INSERT INTO tb_pinjam "
-                + "(username, id_buku, tanggal_pinjam, "
+                + "(nim, nama_peminjam, id_buku, tanggal_pinjam, "
                 + "tanggal_kembali, tanggal_dikembalikan, status) "
-                + "VALUES (?, ?, ?, ?, NULL, ?)";
+                + "VALUES (?, ?, ?, ?, ?, NULL, ?)";
 
         try (Connection conn = KoneksiDB.getConnection()) {
 
@@ -97,11 +91,12 @@ public class PinjamDao {
                 try (PreparedStatement psPinjam
                         = conn.prepareStatement(sqlPinjam)) {
 
-                    psPinjam.setString(1, pinjam.getUsername());
-                    psPinjam.setInt(2, pinjam.getIdBuku());
-                    psPinjam.setDate(3, pinjam.getTanggalPinjam());
-                    psPinjam.setDate(4, pinjam.getTanggalKembali());
-                    psPinjam.setString(5, "Dipinjam");
+                    psPinjam.setString(1, pinjam.getNim());
+                    psPinjam.setString(2, pinjam.getNamaPeminjam());
+                    psPinjam.setInt(3, pinjam.getIdBuku());
+                    psPinjam.setDate(4, pinjam.getTanggalPinjam());
+                    psPinjam.setDate(5, pinjam.getTanggalKembali());
+                    psPinjam.setString(6, "Dipinjam");
 
                     psPinjam.executeUpdate();
                 }
